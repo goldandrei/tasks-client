@@ -1,0 +1,29 @@
+<section class="mb-4">
+  <h1 class="h2 mb-2">Task Management</h1>
+</section>
+
+<div *ngIf="errorMessage()" class="alert alert-danger" role="alert">
+  {{ errorMessage() }}
+</div>
+
+<div *ngIf="isLoading()" class="alert alert-info" role="status">Loading tasks...</div>
+
+<div *ngIf="!isLoading()" class="row g-4">
+  <div class="col-12 col-xl-4">
+    <app-task-form
+      [task]="selectedTask()"
+      [resetTrigger]="formResetCounter()"
+      [isSubmitting]="isSaving()"
+      (save)="onSave($event)"
+      (cancel)="clearSelectedTask()"
+    ></app-task-form>
+  </div>
+
+  <div class="col-12 col-xl-8">
+    <app-task-list
+      [tasks]="tasks()"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+    ></app-task-list>
+  </div>
+</div>
